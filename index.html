@@ -57,6 +57,8 @@
     .payment a:focus-visible, .site-footer a:focus-visible { outline-color: #fede96; }
     .payment .button { background: var(--white); color: var(--blue-dark); }
     .payment .button:hover { background: var(--sky); }
+    .payment-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .payment-blocks article { border: 1px solid #9cb8e6; padding: clamp(1rem, 3vw, 1.5rem); }
     .payment-label { display: inline-block; border: 1px solid #9cb8e6; border-radius: .2rem; padding: .18rem .55rem; font-size: .83rem; font-weight: 700; }
     .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
     .policy-grid article { border: 1px solid var(--line); border-left: 3px solid var(--blue); background: var(--white); padding: 1.15rem; }
@@ -67,7 +69,7 @@
     .site-footer { background: #16263f; color: var(--white); padding-block: 1.7rem; }
     .site-footer p { margin: .65rem 0 0; }
     @media (max-width: 44rem) {
-      .hero-grid, .contact-grid, .policy-grid, .price-row { grid-template-columns: 1fr; }
+      .hero-grid, .contact-grid, .policy-grid, .price-row, .payment-blocks { grid-template-columns: 1fr; }
       .price-row { gap: .35rem; }
     }
   </style>
@@ -78,7 +80,7 @@
     <a class="brand" href="#home">Qui’s Co Corp</a>
     <div class="nav-links">
       <a href="#services">Services &amp; prices</a>
-      <a href="#payments">Invoices</a>
+      <a href="#payments">Payments</a>
       <a href="#policies">Policies</a>
       <a href="#contact">Contact</a>
     </div>
@@ -113,32 +115,32 @@
     <div class="price-list">
       <article class="price-row">
         <h3>Small Request</h3>
-        <p>A narrowly scoped piece of work or review. Tell us the specific result you need so we can confirm whether it fits.</p>
+        <p>A focused request such as reviewing a short project brief or organizing a simple task list. We confirm the result and price before starting.</p>
         <p class="price">$50–$125 per request</p>
       </article>
       <article class="price-row">
         <h3>Starter Package</h3>
-        <p>Intake and requirements review, one deliverable, and one revision round. Estimated delivery is 2–5 business days.</p>
+        <p>Requirements review, one deliverable such as a project brief or workflow checklist, and one revision round. Estimated delivery is 2–5 business days.</p>
         <p class="price">$149 per package</p>
       </article>
       <article class="price-row">
         <h3>Standard Package</h3>
-        <p>Intake, planning, and execution for up to three deliverables, with two revision rounds. Estimated delivery is 3–7 business days.</p>
+        <p>Intake, planning, and execution for up to three deliverables, such as a project brief, task tracker, and handoff checklist. Includes two revision rounds. Estimated delivery is 3–7 business days.</p>
         <p class="price">$299 per package</p>
       </article>
       <article class="price-row">
         <h3>Premium Package</h3>
-        <p>Priority scheduling for up to five deliverables and three revision rounds. Estimated delivery is 2–5 business days, subject to availability.</p>
+        <p>Priority scheduling for up to five deliverables, such as a work plan, workflow notes, and rollout or handoff materials. Includes three revision rounds. Estimated delivery is 2–5 business days, subject to availability.</p>
         <p class="price">$599 per package</p>
       </article>
       <article class="price-row">
         <h3>Hourly Consulting</h3>
-        <p>Book time to discuss a specific business or project question. The quote confirms the topic and hours.</p>
+        <p>Review a workflow, plan next steps for a project, or discuss a specific business question. The quote confirms the topics, hours, and any written recommendations.</p>
         <p class="price">$85 per hour</p>
       </article>
       <article class="price-row">
         <h3>Ongoing Support</h3>
-        <p>A monthly retainer for agreed tasks. The written agreement specifies the included work, schedule, and billing terms.</p>
+        <p>A monthly retainer for agreed tasks such as tracking action items, updating project documents, and organizing handoff materials. The written agreement specifies what’s included.</p>
         <p class="price">From $750 per month</p>
       </article>
       <article class="price-row">
@@ -157,12 +159,22 @@
 
   <section class="section payment" id="payments">
     <div class="wrap">
-      <p class="payment-label">Stripe invoice payments</p>
-      <h2>Pay from your invoice</h2>
-      <p class="intro">Once your quote is confirmed, ask us for an invoice. If you already have a Stripe invoice, open its private payment link and check that the service and total match your quote before paying.</p>
-      <div class="actions">
-        <a class="button" href="mailto:info@quiscocorp.com?subject=Invoice%20request&amp;body=Name%20and%20business%3A%0AApproved%20quote%20or%20project%20reference%3A%0ABilling%20email%3A%0AQuestion%20or%20details%3A%0A">Request an invoice</a>
-        <a href="mailto:info@quiscocorp.com?subject=Billing%20question">Ask a billing question</a>
+      <p class="payment-label">Payments via Stripe Checkout</p>
+      <h2>Pay for an agreed service</h2>
+      <div class="payment-blocks">
+        <article>
+          <h3>Pay through public checkout</h3>
+          <p>Use this option when Qui’s Co Corp directs you to pay through checkout. Confirm that the service and amount match your written quote before you submit payment.</p>
+          <a class="button" href="https://buy.stripe.com/dRm28r6JI5101KWaiBaR200">Continue to Stripe Checkout</a>
+        </article>
+        <article>
+          <h3>Pay or request an invoice</h3>
+          <p>For custom projects, request an itemized invoice for the agreed amount. If you already received a Stripe invoice, use the private payment link in your invoice email.</p>
+          <div class="actions">
+            <a class="button" href="mailto:info@quiscocorp.com?subject=Invoice%20request&amp;body=Name%20and%20business%3A%0AApproved%20quote%20or%20project%20reference%3A%0ABilling%20email%3A%0AQuestion%20or%20details%3A%0A">Request an invoice</a>
+            <a href="mailto:info@quiscocorp.com?subject=Billing%20question">Get billing help</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
