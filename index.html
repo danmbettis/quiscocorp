@@ -59,6 +59,7 @@
     .payment .button:hover { background: var(--sky); }
     .payment-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
     .payment-blocks article { border: 1px solid #9cb8e6; padding: clamp(1rem, 3vw, 1.5rem); }
+    .payment-policy-links { margin-top: 1.15rem; }
     .payment-label { display: inline-block; border: 1px solid #9cb8e6; border-radius: .2rem; padding: .18rem .55rem; font-size: .83rem; font-weight: 700; }
     .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
     .policy-grid article { border: 1px solid var(--line); border-left: 3px solid var(--blue); background: var(--white); padding: 1.15rem; }
@@ -164,7 +165,7 @@
       <div class="payment-blocks">
         <article>
           <h3>Pay through public checkout</h3>
-          <p>Use this option when Qui’s Co Corp directs you to pay through checkout. Confirm that the service and amount match your written quote before you submit payment.</p>
+          <p>Use this option when Qui’s Co Corp directs you to pay through checkout. Confirm that the service and USD amount match your written quote. Stripe hosts the payment form and collects your card details.</p>
           <a class="button" href="https://buy.stripe.com/dRm28r6JI5101KWaiBaR200">Continue to Stripe Checkout</a>
         </article>
         <article>
@@ -176,6 +177,12 @@
           </div>
         </article>
       </div>
+      <nav class="footer-links payment-policy-links" aria-label="Policies to review before payment">
+        <a href="#delivery">Delivery and revisions</a>
+        <a href="#refunds">Cancellations and refunds</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms of service</a>
+      </nav>
     </div>
   </section>
 
@@ -184,16 +191,16 @@
     <div class="policy-grid">
       <article id="delivery">
         <h3>Scope, revisions, and delivery</h3>
-        <p>We confirm the scope, deliverables, revision rounds, and timeline in writing. We deliver digital work by email or secure link. Missing information or approvals may affect the schedule. Changes beyond the agreed revision rounds or deliverables are subject to a revised agreement.</p>
+        <p>We confirm the scope, deliverables, revision rounds, and timeline in writing. We deliver digital work by email or secure link. Missing information or approvals may affect the schedule. We’ll let you know if the handoff date changes. If you request work outside the agreed scope or revision rounds, we’ll confirm any change to the price and timeline before charging for it.</p>
       </article>
       <article id="refunds">
         <h3>Cancellations and refunds</h3>
         <p>Email <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a> to cancel, reschedule, or request a refund. If work has not started, you may request a refund, less any applicable nonrefundable processing fees. Once work starts, payments are generally nonrefundable. You may request cancellation of the remaining work, and we’ll make reasonable efforts to reschedule where possible.</p>
-        <p>If we fail to deliver the agreed service and cannot resolve the issue, we may offer a partial or full refund based on work completed. Applicable law governs these terms.</p>
+        <p>If we fail to deliver the agreed service and cannot resolve the issue, we may offer a partial or full refund based on work completed. We send approved Stripe refunds through Stripe to the original payment method. The bank or payment provider determines when the credit appears. Applicable law governs these terms.</p>
       </article>
       <article id="billing">
         <h3>Billing questions</h3>
-        <p>If an invoice differs from your quote or a payment looks incorrect, email us with the invoice or receipt reference, date, and amount so we can review it. Keep card and bank details out of email.</p>
+        <p>If an invoice differs from your quote or a payment looks incorrect, email <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a> or call <a href="tel:+16623089181">(662) 308-9181</a>. Have the invoice or receipt reference, date, and amount available. Use the same contact details if you need a copy of a receipt. Keep card and bank details out of email.</p>
       </article>
       <article id="terms">
         <h3>Terms of service</h3>
@@ -202,6 +209,7 @@
       <article id="privacy">
         <h3>Privacy policy</h3>
         <p>We collect contact information, communications, and project details needed to quote and perform work and answer billing questions. Stripe handles payment details entered on its site. Qui’s Co Corp does not store full card numbers or sell personal information.</p>
+        <p>GitHub Pages hosts this website, and Stripe processes payments. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> and <a href="https://stripe.com/privacy">Stripe Privacy Policy</a> for how those companies handle information. We keep customer records as needed to provide the service, answer billing questions, and meet applicable recordkeeping obligations.</p>
         <p>For privacy questions or requests about your information, email <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a>.</p>
       </article>
     </div>
