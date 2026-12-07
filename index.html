@@ -1,262 +1,225 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Qui’s Co Corp | Services, Pricing & Secure Payments</title>
-  <meta name="description" content="Qui’s Co Corp provides professional services with transparent pricing, secure Stripe payments, and clearly posted policies." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qui’s Co Corp | Project Packages and Consulting</title>
+  <meta name="description" content="Qui’s Co Corp offers remote project packages, hourly consulting, and ongoing support with written quotes and defined deliverables. Based in Flowood, Mississippi.">
   <style>
-    :root { --max: 980px; --pad: 18px; --bd:#e9e9e9; --mut:#555; }
+    :root {
+      color-scheme: light;
+      --ink: #182642;
+      --muted: #4a586d;
+      --blue: #1e4584;
+      --blue-dark: #173569;
+      --sky: #e5edfb;
+      --paper: #f6f8fc;
+      --white: #fff;
+      --line: #ccd7ea;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; line-height:1.55; color:#111; background:#fff; }
-    header { position: sticky; top:0; background:#fff; border-bottom:1px solid var(--bd); z-index:10; }
-    .wrap { max-width: var(--max); margin:0 auto; padding: 0 var(--pad); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:14px; padding: 14px 0; flex-wrap:wrap; }
-    .brand { font-weight:800; letter-spacing:.2px; }
-    .nav a { text-decoration:none; color:#111; padding:8px 10px; border-radius:10px; }
-    .nav a:hover { background:#f5f5f5; }
-    main { padding: 26px 0; }
-    h1 { font-size: 32px; margin: 8px 0 10px; }
-    h2 { font-size: 20px; margin: 26px 0 10px; }
-    p { margin: 10px 0; }
-    .small { color: var(--mut); font-size: 14px; }
-    .badge { display:inline-block; padding:6px 10px; border:1px solid var(--bd); border-radius:999px; font-size: 13px; background:#fafafa; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; }
-    .card { border:1px solid var(--bd); border-radius:16px; padding:16px; background:#fff; }
-    .btn { display:inline-block; padding:10px 14px; border-radius:12px; border:1px solid #111; text-decoration:none; color:#111; font-weight:700; }
-    .btn:hover { background:#111; color:#fff; }
-    ul { margin: 8px 0 0 18px; }
-    hr { border:none; border-top:1px solid var(--bd); margin: 22px 0; }
-    .policy { border-left: 3px solid #111; padding-left: 12px; }
-    footer { border-top:1px solid var(--bd); padding: 18px 0; margin-top: 28px; }
-    .two { display:grid; grid-template-columns: 1.15fr .85fr; gap:14px; }
-    @media (max-width: 860px){ .two { grid-template-columns: 1fr; } }
-    .k { font-weight:700; }
-    .mut { color: var(--mut); }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #946015; outline-offset: 4px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 { font-size: clamp(1.9rem, 4vw, 3.05rem); letter-spacing: -.045em; line-height: 1.08; margin-bottom: .8rem; }
+    h3 { font-size: 1.12rem; line-height: 1.25; margin-bottom: .45rem; }
+    p { margin-bottom: .7rem; }
+    .wrap { width: min(71rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    .site-nav, .nav-links, .actions, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.1rem; }
+    .site-nav { justify-content: space-between; padding-block: 1rem; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .brand { color: var(--ink); font-size: 1.15rem; font-weight: 750; text-decoration: none; }
+    .nav-links a { font-size: .92rem; text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .hero { padding-block: clamp(2.75rem, 8vw, 6rem); border-bottom: 1px solid var(--line); background: var(--sky); }
+    .hero-grid, .contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: clamp(1.3rem, 5vw, 3.5rem); align-items: start; }
+    .hero h1 { font-size: clamp(2.7rem, 8vw, 6.35rem); line-height: .96; margin-bottom: .9rem; font-weight: 760; letter-spacing: -.07em; }
+    .hero-lead { max-width: 34ch; font-size: clamp(1.2rem, 2.3vw, 1.55rem); line-height: 1.35; }
+    .intro { color: var(--muted); max-width: 62ch; }
+    .actions { margin-top: 1.1rem; }
+    .button { display: inline-block; background: var(--blue); border: 1px solid transparent; border-radius: .4rem; padding: .65rem 1rem; color: white; font-weight: 700; text-decoration: none; }
+    .button:hover { background: var(--blue-dark); }
+    .brief { background: var(--white); border: 1px solid var(--line); border-top: .3rem solid var(--blue); padding: clamp(1.1rem, 3vw, 1.7rem); }
+    .brief h2 { font-size: 1.38rem; letter-spacing: -.02em; }
+    .brief ol { margin: 0; padding-left: 1.35rem; }
+    .brief li { padding: .23rem 0; }
+    .section { padding-block: clamp(2.65rem, 6vw, 4.6rem); }
+    .price-list { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+    .price-row { display: grid; grid-template-columns: minmax(10rem, .75fr) minmax(0, 1.6fr) minmax(9rem, .67fr); gap: 1rem; align-items: baseline; padding: 1rem .8rem; border-bottom: 1px solid var(--line); }
+    .price-row:nth-child(odd) { background: var(--white); }
+    .price-row h3, .price-row p { margin: 0; }
+    .price { color: var(--blue-dark); font-weight: 750; }
+    .payment { background: var(--blue-dark); color: var(--white); }
+    .payment .intro { color: #e9effa; }
+    .payment a:not(.button), .site-footer a { color: #e1edff; }
+    .payment a:focus-visible, .site-footer a:focus-visible { outline-color: #fede96; }
+    .payment .button { background: var(--white); color: var(--blue-dark); }
+    .payment .button:hover { background: var(--sky); }
+    .payment-label { display: inline-block; border: 1px solid #9cb8e6; border-radius: .2rem; padding: .18rem .55rem; font-size: .83rem; font-weight: 700; }
+    .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .policy-grid article { border: 1px solid var(--line); border-left: 3px solid var(--blue); background: var(--white); padding: 1.15rem; }
+    .policy-grid article p:last-child, .contact-card p:last-child { margin-bottom: 0; }
+    .contact { border-top: 1px solid var(--line); background: var(--sky); }
+    .contact-card { background: var(--white); padding: 1.2rem; border: 1px solid var(--line); }
+    address { font-style: normal; }
+    .site-footer { background: #16263f; color: var(--white); padding-block: 1.7rem; }
+    .site-footer p { margin: .65rem 0 0; }
+    @media (max-width: 44rem) {
+      .hero-grid, .contact-grid, .policy-grid, .price-row { grid-template-columns: 1fr; }
+      .price-row { gap: .35rem; }
+    }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="nav">
-      <div class="brand">Qui’s Co Corp</div>
-      <div>
-        <a href="#services">Services</a>
-        <a href="#payments">Payments</a>
-        <a href="#policies">Policies</a>
-        <a href="#contact">Contact</a>
-      </div>
+<header class="site-header">
+  <nav class="wrap site-nav" aria-label="Main navigation">
+    <a class="brand" href="#home">Qui’s Co Corp</a>
+    <div class="nav-links">
+      <a href="#services">Services &amp; prices</a>
+      <a href="#payments">Invoices</a>
+      <a href="#policies">Policies</a>
+      <a href="#contact">Contact</a>
     </div>
-  </div>
+  </nav>
 </header>
-
-<main class="wrap">
-
-  <span class="badge">Stripe-ready · One-page site</span>
-  <h1>Professional services with clear pricing and published policies.</h1>
-  <p class="small">
-    Qui’s Co Corp provides service-based work with clearly defined deliverables, secure online payments, and transparent customer policies.
-  </p>
-
-  <div class="two" style="margin-top:14px;">
-    <div class="card">
-      <h2 style="margin-top:0;">What we do</h2>
-      <ul>
-        <li>Service-based work with defined deliverables</li>
-        <li>Transparent pricing and delivery timelines</li>
-        <li>Secure payments through Stripe</li>
-        <li>Refund/cancellation/delivery policies posted publicly</li>
-      </ul>
-      <p class="small" style="margin-top:10px;">
-        Service Area: United States (remote / online delivery)
-      </p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0;">Business information</h2>
-      <p class="small"><span class="k">Legal Name:</span> Qui’s Co Corp</p>
-      <p class="small"><span class="k">Address:</span> 3900 Lakeland Dr. Ste 200 #1211, Flowood, Mississippi 39232 US</p>
-      <p class="small"><span class="k">Email:</span> <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a></p>
-      <p class="small"><span class="k">Phone:</span> <a href="tel:+16623089181">(662) 308-9181</a></p>
-    </div>
-  </div>
-
-  <hr />
-
-  <!-- SERVICES -->
-  <section id="services">
-    <h2>Services & General Pricing</h2>
-    <p class="small">
-      Pricing below is general and may be adjusted based on scope. Final scope and timeline are confirmed in writing before work begins.
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Starter Package</h3>
-        <p class="small">Basic engagement for simple requests.</p>
-        <ul class="small">
-          <li>Intake + requirements review</li>
-          <li>1 deliverable</li>
-          <li>1 revision round</li>
-          <li>Delivery: 2–5 business days</li>
-        </ul>
-        <p style="margin-top:10px;"><strong>$149</strong></p>
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Qui’s Co Corp</h1>
+        <p class="hero-lead">Remote project support and consulting with a written scope and defined deliverables.</p>
+        <p class="intro">Based in Flowood, Mississippi. Serving clients across the United States by email and online delivery.</p>
+        <div class="actions">
+          <a class="button" href="#contact">Request a project quote</a>
+          <a href="#services">Compare packages</a>
+        </div>
       </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Standard Package</h3>
-        <p class="small">Most common scope for ongoing business needs.</p>
-        <ul class="small">
-          <li>Intake + plan + execution</li>
-          <li>Up to 3 deliverables</li>
-          <li>2 revision rounds</li>
-          <li>Delivery: 3–7 business days</li>
-        </ul>
-        <p style="margin-top:10px;"><strong>$299</strong></p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Premium Package</h3>
-        <p class="small">Priority handling for larger scope.</p>
-        <ul class="small">
-          <li>Priority scheduling</li>
-          <li>Up to 5 deliverables</li>
-          <li>3 revision rounds</li>
-          <li>Delivery: 2–5 business days</li>
-        </ul>
-        <p style="margin-top:10px;"><strong>$599</strong></p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Hourly / Retainer</h3>
-        <p class="small">For flexible or ongoing support.</p>
-        <ul class="small">
-          <li>Hourly consulting: <strong>$85/hr</strong></li>
-          <li>Monthly retainer: <strong>$750/mo</strong></li>
-        </ul>
-        <p class="small" style="margin-top:10px;">Request a custom quote via email.</p>
+      <div class="brief">
+        <h2>From quote to handoff</h2>
+        <ol>
+          <li>Tell us what you want delivered and when you need it.</li>
+          <li>Review the written scope, price in USD, and revision terms.</li>
+          <li>Pay according to the agreed terms and receive the work by email or secure link.</li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <hr />
-
-  <!-- PAYMENTS -->
-  <section id="payments">
-    <h2>Secure Payments (Stripe)</h2>
-    <p class="small">
-      Payments are processed securely via Stripe. Choose a package below or request a custom invoice.
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Pay Starter – $149</h3>
-        <p class="small">Stripe Payment Link (replace with your link).</p>
-        <p><a class="btn" href="REPLACE_WITH_STRIPE_LINK_STARTER" target="_blank" rel="noopener">Pay with Stripe</a></p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Pay Standard – $299</h3>
-        <p class="small">Stripe Payment Link (replace with your link).</p>
-        <p><a class="btn" href="REPLACE_WITH_STRIPE_LINK_STANDARD" target="_blank" rel="noopener">Pay with Stripe</a></p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Pay Premium – $599</h3>
-        <p class="small">Stripe Payment Link (replace with your link).</p>
-        <p><a class="btn" href="REPLACE_WITH_STRIPE_LINK_PREMIUM" target="_blank" rel="noopener">Pay with Stripe</a></p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Custom Invoice</h3>
-        <p class="small">Email us the service you need and we will send a Stripe invoice/payment link.</p>
-        <p><a class="btn" href="mailto:info@quiscocorp.com?subject=Invoice%20Request%20-%20Qui%E2%80%99s%20Co%20Corp">Request an Invoice</a></p>
-      </div>
+  <section class="section wrap" id="services">
+    <h2>Services and pricing</h2>
+    <p class="intro">Prices are in U.S. dollars. Package timings are estimates. Your written quote confirms the deliverables, timing, and any changes to the listed scope before work begins.</p>
+    <div class="price-list">
+      <article class="price-row">
+        <h3>Small Request</h3>
+        <p>A narrowly scoped piece of work or review. Tell us the specific result you need so we can confirm whether it fits.</p>
+        <p class="price">$50–$125 per request</p>
+      </article>
+      <article class="price-row">
+        <h3>Starter Package</h3>
+        <p>Intake and requirements review, one deliverable, and one revision round. Estimated delivery is 2–5 business days.</p>
+        <p class="price">$149 per package</p>
+      </article>
+      <article class="price-row">
+        <h3>Standard Package</h3>
+        <p>Intake, planning, and execution for up to three deliverables, with two revision rounds. Estimated delivery is 3–7 business days.</p>
+        <p class="price">$299 per package</p>
+      </article>
+      <article class="price-row">
+        <h3>Premium Package</h3>
+        <p>Priority scheduling for up to five deliverables and three revision rounds. Estimated delivery is 2–5 business days, subject to availability.</p>
+        <p class="price">$599 per package</p>
+      </article>
+      <article class="price-row">
+        <h3>Hourly Consulting</h3>
+        <p>Book time to discuss a specific business or project question. The quote confirms the topic and hours.</p>
+        <p class="price">$85 per hour</p>
+      </article>
+      <article class="price-row">
+        <h3>Ongoing Support</h3>
+        <p>A monthly retainer for agreed tasks. The written agreement specifies the included work, schedule, and billing terms.</p>
+        <p class="price">From $750 per month</p>
+      </article>
+      <article class="price-row">
+        <h3>Multi-Phase Projects</h3>
+        <p>For work with several deliverables or review stages, we quote the project in phases and agree on milestones and payment terms.</p>
+        <p class="price">$1,500–$10,000 per project</p>
+      </article>
+      <article class="price-row">
+        <h3>Projects Over $10,000</h3>
+        <p>We prepare an itemized quote and confirm invoicing and payment arrangements before work begins.</p>
+        <p class="price">Custom quote</p>
+      </article>
     </div>
-
-    <p class="small mut" style="margin-top:12px;">
-      Note: Replace the three Stripe link placeholders above with your real Stripe Payment Links after you create them in Stripe.
-    </p>
+    <div class="actions"><a class="button" href="#contact">Request an itemized quote</a></div>
   </section>
 
-  <hr />
-
-  <!-- POLICIES -->
-  <section id="policies">
-    <h2>Policies</h2>
-
-    <div class="card policy">
-      <h3 style="margin:0 0 6px;">Refund Policy</h3>
-      <p class="small">
-        Because services involve time and labor, payments are generally non-refundable once work begins.
-        If you cancel before work begins, you may request a refund minus any non-refundable processing fees (if applicable).
-        If we fail to deliver the agreed service and cannot remedy the issue, a partial or full refund may be considered based on work completed.
-      </p>
-      <p class="small">Refund requests: <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a></p>
-    </div>
-
-    <div class="card policy" style="margin-top:14px;">
-      <h3 style="margin:0 0 6px;">Cancellation Policy</h3>
-      <p class="small">
-        Cancellations are permitted before work begins. After work begins, you may request cancellation of remaining work,
-        but refunds are not guaranteed due to time already committed. We will make reasonable efforts to reschedule when possible.
-      </p>
-    </div>
-
-    <div class="card policy" style="margin-top:14px;">
-      <h3 style="margin:0 0 6px;">Delivery Policy</h3>
-      <p class="small">
-        Qui’s Co Corp primarily delivers services and digital deliverables via email or secure link. Typical delivery timelines are listed in the package details above.
-        Delays may occur if required client information/approvals are not provided promptly.
-      </p>
-    </div>
-
-    <div class="card policy" style="margin-top:14px;">
-      <h3 style="margin:0 0 6px;">Terms of Service</h3>
-      <p class="small">
-        By purchasing services, you agree that scope, deliverables, and timelines are based on the selected package and any written agreement.
-        Revisions are limited to package terms unless otherwise agreed. Payments are processed via Stripe.
-        To the maximum extent permitted by law, liability is limited to the amount paid for the specific service purchased.
-      </p>
-    </div>
-
-    <div class="card policy" style="margin-top:14px;">
-      <h3 style="margin:0 0 6px;">Privacy Policy</h3>
-      <p class="small">
-        We collect only the information needed to provide services and communicate (such as name, email, and project details).
-        Payment information is processed securely by Stripe; we do not store full card numbers.
-        We do not sell personal information.
-      </p>
+  <section class="section payment" id="payments">
+    <div class="wrap">
+      <p class="payment-label">Stripe invoice payments</p>
+      <h2>Pay from your invoice</h2>
+      <p class="intro">Once your quote is confirmed, ask us for an invoice. If you already have a Stripe invoice, open its private payment link and check that the service and total match your quote before paying.</p>
+      <div class="actions">
+        <a class="button" href="mailto:info@quiscocorp.com?subject=Invoice%20request&amp;body=Name%20and%20business%3A%0AApproved%20quote%20or%20project%20reference%3A%0ABilling%20email%3A%0AQuestion%20or%20details%3A%0A">Request an invoice</a>
+        <a href="mailto:info@quiscocorp.com?subject=Billing%20question">Ask a billing question</a>
+      </div>
     </div>
   </section>
 
-  <hr />
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="card">
-      <p class="small"><span class="k">Email:</span> <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a></p>
-      <p class="small"><span class="k">Phone:</span> <a href="tel:+16623089181">(662) 308-9181</a></p>
-      <p class="small"><span class="k">Address:</span> 3900 Lakeland Dr. Ste 200 #1211, Flowood, Mississippi 39232 US</p>
-      <p class="small mut">
-        For faster service, include your name, requested package, timeline, and any relevant files/links in your message.
-      </p>
+  <section class="section wrap" id="policies">
+    <h2>Qui’s Co Corp service policies</h2>
+    <div class="policy-grid">
+      <article id="delivery">
+        <h3>Scope, revisions, and delivery</h3>
+        <p>We confirm the scope, deliverables, revision rounds, and timeline in writing. We deliver digital work by email or secure link. Missing information or approvals may affect the schedule. Changes beyond the agreed revision rounds or deliverables are subject to a revised agreement.</p>
+      </article>
+      <article id="refunds">
+        <h3>Cancellations and refunds</h3>
+        <p>Email <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a> to cancel, reschedule, or request a refund. If work has not started, you may request a refund, less any applicable nonrefundable processing fees. Once work starts, payments are generally nonrefundable. You may request cancellation of the remaining work, and we’ll make reasonable efforts to reschedule where possible.</p>
+        <p>If we fail to deliver the agreed service and cannot resolve the issue, we may offer a partial or full refund based on work completed. Applicable law governs these terms.</p>
+      </article>
+      <article id="billing">
+        <h3>Billing questions</h3>
+        <p>If an invoice differs from your quote or a payment looks incorrect, email us with the invoice or receipt reference, date, and amount so we can review it. Keep card and bank details out of email.</p>
+      </article>
+      <article id="terms">
+        <h3>Terms of service</h3>
+        <p>By purchasing services, you agree to the selected package and any written agreement covering scope, deliverables, timing, and revisions. To the extent permitted by law, liability is limited to the amount paid for the specific service purchased.</p>
+      </article>
+      <article id="privacy">
+        <h3>Privacy policy</h3>
+        <p>We collect contact information, communications, and project details needed to quote and perform work and answer billing questions. Stripe handles payment details entered on its site. Qui’s Co Corp does not store full card numbers or sell personal information.</p>
+        <p>For privacy questions or requests about your information, email <a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a>.</p>
+      </article>
     </div>
   </section>
 
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Tell us about your project</h2>
+        <p>Share the result you need, your preferred package if you have one, and your target date.</p>
+        <a class="button" href="mailto:info@quiscocorp.com?subject=Project%20quote%20request&amp;body=Name%20and%20business%3A%0AWhich%20service%20or%20package%20are%20you%20considering%3F%0AWhat%20would%20you%20like%20delivered%3F%0ATarget%20date%3A%0ABudget%20range%2C%20if%20known%3A%0ABest%20way%20to%20reach%20you%3A%0A">Email a project request</a>
+      </div>
+      <div class="contact-card">
+        <h3>Contact Qui’s Co Corp</h3>
+        <p><a href="mailto:info@quiscocorp.com">info@quiscocorp.com</a><br><a href="tel:+16623089181">(662) 308-9181</a></p>
+        <address>3900 Lakeland Dr. Ste 200 #1211<br>Flowood, Mississippi 39232<br>United States</address>
+      </div>
+    </div>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap small">
-    © <span id="y"></span> Qui’s Co Corp. All rights reserved.
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="Customer support">
+      <a href="#refunds">Cancellations and refunds</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>&copy; 2026 Qui’s Co Corp. All rights reserved.</p>
   </div>
 </footer>
-
-<script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-</script>
-
 </body>
 </html>
